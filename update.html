@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harmless Prank</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#111;
+color:rgb(230, 8, 8);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+}
+
+#screen{
+width:100%;
+padding:30px;
+}
+
+.progress{
+width:80%;
+height:18px;
+background:#333;
+margin:20px auto;
+border-radius:20px;
+overflow:hidden;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:#08e17c;
+transition:.1s;
+}
+
+#countdown{
+font-size:80px;
+display:none;
+font-weight:bold;
+}
+
+#final{
+display:none;
+animation:fade 1s;
+}
+
+#final img{
+width:220px;
+height:220px;
+border-radius:50%;
+border:6px solid rgb(128, 2, 2);
+margin-top:20px;
+object-fit:cover;
+}
+
+@keyframes shake{
+0%{transform:translate(0);}
+20%{transform:translate(-8px,5px);}
+40%{transform:translate(8px,-5px);}
+60%{transform:translate(-8px,5px);}
+80%{transform:translate(8px,-5px);}
+100%{transform:translate(0);}
+}
+
+@keyframes flash{
+0%{background:#111;}
+50%{background:#ff0000;}
+100%{background:#ff0000;}
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.8);}
+to{opacity:1;transform:scale(1);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="screen">
+
+<h1 id="title">Cyber Security Scan</h1>
+
+<p id="status">Initializing...</p>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<div id="countdown"></div>
+
+<div id="final">
+<h1>😂 GOT YOU!</h1>
+<h2>This was just a harmless prank!</h2>
+
+<img src="Fun.jpeg" alt="My Photo">
+
+<h3>You got pranked by Samarth 😎</h3>
+
+</div>
+
+</div>
+
+<script>
+
+const beep = document.getElementById("beep");
+const alarm = document.getElementById("alarm");
+const laugh = document.getElementById("laugh");
+
+let percent=0;
+
+const bar=document.getElementById("bar");
+const status=document.getElementById("status");
+
+const msgs=[
+"Scanning files...",
+"Checking security...",
+"Analyzing device...",
+"Running diagnostics...",
+"Almost finished..."
+];
+
+let i=0;
+
+let timer=setInterval(()=>{
+
+percent++;
+
+bar.style.width=percent+"%";
+
+if(percent%20===0 && i<msgs.length){
+status.innerHTML=msgs[i++];
+}
+
+if(percent>=100){
+
+clearInterval(timer);
+
+status.style.display="none";
+document.querySelector(".progress").style.display="none";
+
+startCountdown();
+
+}
+
+},40);
+
+function startCountdown(){
+
+let c=5;
+
+const cd=document.getElementById("countdown");
+
+cd.style.display="block";
+
+cd.innerHTML=c;
+
+let t=setInterval(()=>{
+
+document.body.style.animation="shake .25s";
+document.body.style.animation+=" , flash .25s";
+
+setTimeout(()=>{
+document.body.style.animation="";
+},250);
+
+c--;
+
+if(c>0){
+
+cd.innerHTML=c;
+
+}else{
+
+clearInterval(t);
+
+cd.style.display="none";
+
+document.getElementById("title").style.display="none";
+
+document.getElementById("final").style.display="block";
+
+}
+
+},1000);
+
+}
+
+</script>
+<audio id="bgSound" loop>
+    <source src="Funny.mp4" type="audio/mpeg">
+</audio>
+</body>
+</html>
